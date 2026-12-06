@@ -1,19 +1,18 @@
 ---
 import links from "../collections/links.json";
+import SocialIcon from "../components/SocialIcon.astro";
 
-const title =
-	"Amin N Ali — Data Scientist & Analytics Engineer in Vancouver, British Columbia";
-const description =
-	"Amin N Ali is a Data Scientist and Analytics Engineer based in Vancouver, British Columbia — building AI-forward data solutions and performant analytics teams.";
-const keywords =
-	"Amin N Ali, Data Scientist, Analytics Engineer, Vancouver, British Columbia, Canada, AI-forward data solutions, analytics engineering, data science";
+const greeting = "Heya from Kitsilano, Vancouver";
+const title = `Amin N Ali — ${greeting}`;
+const description = "Say hello by email or find me on Instagram and Spotify.";
+const portrait = "/assets/images/amin-outdoors.jpg";
 
 // Structured data (schema.org Person) so search & AI engines can extract the key facts.
 const personLd = {
 	"@context": "https://schema.org",
 	"@type": "Person",
 	name: "Amin N Ali",
-	jobTitle: ["Data Scientist", "Analytics Engineer"],
+	image: `https://aminn.ca${portrait}`,
 	url: "https://aminn.ca",
 	address: {
 		"@type": "PostalAddress",
@@ -22,7 +21,6 @@ const personLd = {
 		addressCountry: "CA",
 	},
 	sameAs: [
-		"https://www.linkedin.com/in/aminnali/",
 		"https://instagram.com/aminn04",
 		"https://open.spotify.com/user/aminn04",
 		"https://github.com/aminn04",
@@ -40,7 +38,6 @@ const personLd = {
     />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content={keywords} />
     <meta name="author" content="Amin N Ali" />
     <meta name="robots" content="index, follow" />
 
@@ -54,13 +51,13 @@ const personLd = {
     <meta property="og:site_name" content="Amin N Ali" />
     <meta property="og:url" content="https://aminn.ca/" />
     <meta property="og:locale" content="en_CA" />
-    <meta property="og:image" content="/assets/images/cover.png" />
+    <meta property="og:image" content={personLd.image} />
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="/assets/images/cover.png" />
+    <meta name="twitter:image" content={personLd.image} />
 
     <!-- Apply dark mode before paint to avoid flicker -->
     <script is:inline>
@@ -204,15 +201,14 @@ const personLd = {
         </button>
       </div>
 
-      <!-- Avatar: near-square frame (slightly tall so less of the portrait is cropped) -->
       <img
-        src="/assets/images/photo.png"
-        alt="Amin N Ali"
-        width="320"
-        height="384"
+        src={portrait}
+        alt="Amin N Ali at a lookout above the water, with mountains in the distance"
+        width="768"
+        height="768"
         loading="eager"
         decoding="async"
-        class="object-cover object-top w-64 sm:w-72 aspect-[5/6] rounded-2xl border border-pnw-sea-200 shadow-sm dark:border-pnw-sea-800 mt-8 sm:mt-10"
+        class="object-cover w-64 sm:w-72 aspect-square rounded-2xl border border-pnw-sea-200 shadow-sm dark:border-pnw-sea-800 mt-8 sm:mt-10"
       />
 
       <!-- Identity -->
@@ -220,18 +216,7 @@ const personLd = {
         Amin N Ali
       </h1>
       <p class="mt-1 text-center font-display text-sm font-medium text-pnw-sea-800 dark:text-pnw-sea-100">
-        Data Scientist
-        <span class="mx-1 text-pnw-sea-300 dark:text-pnw-sea-700">·</span>
-        Analytics Engineer
-        <br />
-        <span class="text-xs font-normal italic text-pnw-sea-800 dark:text-pnw-sea-100">
-          Vancouver
-          <span class="mx-1 not-italic text-pnw-sea-300 dark:text-pnw-sea-700">·</span>
-          British Columbia
-        </span>
-      </p>
-      <p class="max-w-xs mt-3 text-sm text-center text-pnw-sea-600 dark:text-pnw-sea-300">
-        I build AI-forward data solutions and performant analytics teams.
+        {greeting} 👋
       </p>
 
       <!-- Social icons: outlined square cards, styled like the link boxes -->
@@ -239,58 +224,17 @@ const personLd = {
         aria-label="Social links"
         class="flex items-center justify-center gap-3 mt-6"
       >
-        <a
-          href="mailto:aminali@fastmail.com"
-          class="grid h-12 w-12 place-items-center rounded-2xl border border-pnw-sea-200 bg-white/70 text-red-500 shadow-sm backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-pnw-sea-300 hover:bg-white hover:shadow-md dark:border-pnw-sea-800 dark:bg-pnw-sea-900/40 dark:hover:border-pnw-sea-600 dark:hover:bg-pnw-sea-900"
-        >
-          <span class="sr-only">Email</span>
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" />
-            <path d="M3 7l9 6l9 -6" />
-          </svg>
-        </a>
-        <a
-          href="https://www.linkedin.com/in/aminnali/"
-          target="_blank"
-          rel="noopener"
-          class="grid h-12 w-12 place-items-center rounded-2xl border border-pnw-sea-200 bg-white/70 text-[#0A66C2] shadow-sm backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-pnw-sea-300 hover:bg-white hover:shadow-md dark:border-pnw-sea-800 dark:bg-pnw-sea-900/40 dark:hover:border-pnw-sea-600 dark:hover:bg-pnw-sea-900"
-        >
-          <span class="sr-only">LinkedIn</span>
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M8 11v5" />
-            <path d="M8 8v.01" />
-            <path d="M12 16v-5" />
-            <path d="M16 16v-3a2 2 0 1 0 -4 0" />
-            <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" />
-          </svg>
-        </a>
-        <a
-          href="https://instagram.com/aminn04"
-          target="_blank"
-          rel="noopener"
-          class="grid h-12 w-12 place-items-center rounded-2xl border border-pnw-sea-200 bg-white/70 text-[#E4405F] shadow-sm backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-pnw-sea-300 hover:bg-white hover:shadow-md dark:border-pnw-sea-800 dark:bg-pnw-sea-900/40 dark:hover:border-pnw-sea-600 dark:hover:bg-pnw-sea-900"
-        >
-          <span class="sr-only">Instagram</span>
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4l0 -8" />
-            <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
-            <path d="M16.5 7.5v.01" />
-          </svg>
-        </a>
-        <a
-          href="https://open.spotify.com/user/aminn04"
-          target="_blank"
-          rel="noopener"
-          class="grid h-12 w-12 place-items-center rounded-2xl border border-pnw-sea-200 bg-white/70 text-[#1DB954] shadow-sm backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-pnw-sea-300 hover:bg-white hover:shadow-md dark:border-pnw-sea-800 dark:bg-pnw-sea-900/40 dark:hover:border-pnw-sea-600 dark:hover:bg-pnw-sea-900"
-        >
-          <span class="sr-only">Spotify</span>
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-            <path d="M8 11.973c2.5 -1.473 5.5 -.973 7.5 .527" />
-            <path d="M9 15c1.5 -1 4 -1 5 .5" />
-            <path d="M7 9c2 -1 6 -2 10 .5" />
-          </svg>
-        </a>
+        {links.map((link) => (
+          <a
+            href={link.url}
+            target={link.url.startsWith("http") ? "_blank" : undefined}
+            rel={link.url.startsWith("http") ? "noopener" : undefined}
+            aria-label={link.title}
+            class="grid h-12 w-12 place-items-center rounded-2xl border border-pnw-sea-200 bg-white/70 shadow-sm backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-pnw-sea-300 hover:bg-white hover:shadow-md dark:border-pnw-sea-800 dark:bg-pnw-sea-900/40 dark:hover:border-pnw-sea-600 dark:hover:bg-pnw-sea-900"
+          >
+            <SocialIcon name={link.icon} />
+          </a>
+        ))}
       </nav>
 
       <!-- Link buttons -->
@@ -298,19 +242,14 @@ const personLd = {
         {
           links.map((link) => (
             <a
-              href={link.url}
+              href={link.cardUrl ?? link.url}
               target={link.url.startsWith("http") ? "_blank" : undefined}
               rel={link.url.startsWith("http") ? "noopener" : undefined}
               class="group flex items-center gap-4 w-full px-5 py-4 rounded-2xl border border-pnw-sea-200 bg-white/70 backdrop-blur-sm shadow-sm transition hover:-translate-y-0.5 hover:border-pnw-sea-300 hover:bg-white hover:shadow-md dark:border-pnw-sea-800 dark:bg-pnw-sea-900/40 dark:hover:border-pnw-sea-600 dark:hover:bg-pnw-sea-900"
             >
-              <span class="text-2xl leading-none shrink-0">{link.icon}</span>
-              <span class="flex flex-col min-w-0">
-                <span class="text-sm font-semibold text-pnw-sea-800 dark:text-pnw-sea-100">
-                  {link.title}
-                </span>
-                <span class="text-xs truncate text-pnw-sea-500 dark:text-pnw-sea-400">
-                  {link.subtitle}
-                </span>
+              <SocialIcon name={link.icon} />
+              <span class="text-sm font-semibold text-pnw-sea-800 dark:text-pnw-sea-100">
+                {link.title}
               </span>
               <svg
                 class="w-4 h-4 ml-auto shrink-0 text-pnw-sea-400 transition group-hover:translate-x-0.5 group-hover:text-pnw-sea-600 dark:group-hover:text-pnw-sea-300"

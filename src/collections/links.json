@@ -1,26 +1,18 @@
 [
 	{
-		"icon": "📬",
-		"title": "Email Me",
-		"subtitle": "Analytics engineering & data strategy",
-		"url": "mailto:aminali@fastmail.com"
+		"icon": "email",
+		"title": "Email me",
+		"url": "mailto:mail@aminn.ca"
 	},
 	{
-		"icon": "🔗",
-		"title": "Connect on LinkedIn",
-		"subtitle": "Work history & experience",
-		"url": "https://www.linkedin.com/in/aminnali/"
-	},
-	{
-		"icon": "📩",
-		"title": "Message on Instagram",
-		"subtitle": "Life history & fun",
+		"icon": "instagram",
+		"title": "My Instagram",
 		"url": "https://instagram.com/aminn04"
 	},
 	{
-		"icon": "🎵",
-		"title": "Follow on Spotify",
-		"subtitle": "My concerts playlist",
-		"url": "https://open.spotify.com/playlist/2RcKYgeMYwDjUrzdjH66mo"
+		"icon": "spotify",
+		"title": "My Spotify",
+		"url": "https://open.spotify.com/user/aminn04",
+		"cardUrl": "https://open.spotify.com/playlist/2RcKYgeMYwDjUrzdjH66mo"
 	}
 ]
